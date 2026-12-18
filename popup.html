@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wordwise</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="ai-layout.css"><link rel="stylesheet" href="ai-radio.css"></head>
+<body>
+<header><div class="brand">Aa<span>Wordwise<small>A little clarity, anywhere.</small></span></div><button id="close" class="quiet" aria-label="Close dictionary" hidden>×</button></header>
+<main>
+<section class="settings" aria-label="Dictionary settings">
+<div class="dictionary-controls">
+<div class="labelrow"><label for="provider">DICTIONARY</label><span class="badge">English input</span></div>
+<select id="provider"><option value="free">FreeDictionaryAPI.com</option><option value="dev">dictionaryapi.dev</option></select>
+<div class="translation-control"><label><input type="checkbox" id="translations"> Include translations</label><span id="translation-hint"></span></div>
+</div>
+<section class="ai-control ai-toolbar" aria-label="AI dictionary settings">
+<label class="ai-toggle"><input type="checkbox" id="aiDictionary"> AI dictionary</label>
+<div id="ai-options" hidden>
+<div class="ai-provider-option"><label><input type="checkbox" id="aiGemini"> Gemini AI</label><div id="gemini-key-wrap" hidden><label class="sr-only" for="geminiKey">Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" placeholder="Gemini API key"></div></div>
+<div class="ai-provider-option"><label><input type="checkbox" id="aiDeepseek"> DeepSeek AI (Fireworks)</label><div id="fireworks-key-wrap" hidden><label class="sr-only" for="fireworksKey">Fireworks API key</label><input id="fireworksKey" type="password" autocomplete="off" placeholder="Fireworks API key"></div></div>
+<small>Select either or both. Keys stay in this browser and are sent only to their respective provider.</small>
+</div></section>
+</section>
+<form id="search"><label class="sr-only" for="word">English word</label><input id="word" type="text" maxlength="64" placeholder="Look up an English word…" autocomplete="off" spellcheck="false" required><button type="submit" aria-label="Look up word">↗</button></form>
+<div id="status" role="status" aria-live="polite">Select a word on a webpage, then click Aa ↗.</div>
+<article id="result" hidden>
+<div id="dictionary-header" class="section-header">DICTIONARY API OUTPUT</div>
+<div class="wordrow"><div><h1 id="heading"></h1><p id="phonetic"></p></div><button id="speak" class="quiet" aria-label="Pronounce English word">Listen</button></div>
+<section id="translation-section" hidden><label for="language">TRANSLATE TO</label><select id="language"><option value="all">All available languages</option></select><p class="note">Translations are grouped under their English meaning.</p></section>
+<div id="meanings"></div>
+<section id="ai-result" aria-label="AI dictionary results" hidden></section>
+<footer><div id="provider-credit"></div><div id="sources"></div></footer>
+</article>
+<p class="privacy">Only words you look up are sent to your chosen dictionary. Settings stay in this browser.</p>
+</main><script src="ui.js" type="module"></script>
+</body></html>

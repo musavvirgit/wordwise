@@ -1,0 +1,37 @@
+/* AI mode expands the inline card into separately labeled result columns. */
+body.ai-mode { width: 780px; max-width: none; }
+#result.ai-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 26px;
+  align-items: start;
+}
+#result.ai-layout #dictionary-header,
+#result.ai-layout .wordrow,
+#result.ai-layout #translation-section,
+#result.ai-layout #meanings,
+#result.ai-layout footer { grid-column: 1; }
+#result.ai-layout #ai-result {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  margin: 0;
+  padding: 0 0 0 24px;
+  min-height: 100%;
+  border: 0;
+  border-left: 1px solid #dce3d7;
+  border-radius: 0;
+  background: transparent;
+}
+#result.ai-layout #ai-result[hidden] { display: none !important; }
+#dictionary-header, #ai-result .section-header {
+  display: block;
+  padding-bottom: 9px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #dce3d7;
+  color: #55715e;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+#section-divider { display: none; }
+body.ai-mode #section-divider { display: none; }

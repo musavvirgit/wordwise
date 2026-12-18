@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Wordwise \u2014 Dictionary & Translation",
+  "version": "1.5.0",
+  "incognito": "split",
+  "description": "Select an English word for definitions and optional translations. Choose between two free dictionary providers.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://freedictionaryapi.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.fireworks.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Wordwise"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "word.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "ui.js",
+        "ui.css",
+        "ai-layout.css",
+        "ai-radio.css"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}
