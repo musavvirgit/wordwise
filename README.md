@@ -2,6 +2,23 @@
 
 A Chrome Manifest V3 extension for looking up selected English words.
 
+## Live AI dictionary benchmark
+
+Measured 2026-12-18 15:48:08.259Z · 30 words per provider · up to 3 attempts per lookup.
+
+| Provider | Success rate | First-attempt valid JSON | Average latency | Input tokens | Output tokens | Total tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| `Gemini-3.5-flash-lite` | 83.3% (25/30) | 83.3% (25/30) | 3.65 s | 2,610 | 1,473 | 4,083 |
+| `Deepseek-v4p1-flash-1214` | 100.0% (30/30) | 100.0% (30/30) | 0.70 s | 4,882 | 3,065 | 7,947 |
+
+### Benchmark method
+
+Each provider received the same 30 words in the listed order. A lookup succeeds when its response parses as an object containing exactly a non-empty meaning and exactly two non-empty sample sentences. Invalid JSON or schema responses were retried up to three total attempts; HTTP errors and timeouts count as failures. Latency is the mean end-to-end time per word, including retries. Token totals sum usage reported by the provider across attempts; providers may omit usage for some responses.
+
+**Word set:** abandon, accurate, ancient, benefit, brave, capture, curious, decide, eager, fragile, generous, habit, improve, journey, knowledge, launch, measure, notice, ordinary, patient, quality, rapid, simple, thoughtful, unique, various, whisper, yearning, zealous, boundary.
+
+Models: Gemini `gemini-3.5-flash-lite`; Fireworks `accounts/fireworks/models/deepseek-v4p1-flash-1214`. API keys and generated definitions are not included. Results reflect one run and may vary across runs. The original [HTML benchmark report](index.html) is also available in the repository.
+
 ## Install in Chrome
 
 1. Extract `wordwise.zip` to a permanent folder if you downloaded the ZIP.
